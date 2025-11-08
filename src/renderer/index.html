@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Activity Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">
+        <h1>📊 Activity Tracker</h1>
+      </div>
+      <nav class="nav-menu">
+        <button class="nav-item active" data-page="dashboard">
+          <span class="icon">📈</span>
+          Dashboard
+        </button>
+        <button class="nav-item" data-page="blocker">
+          <span class="icon">🚫</span>
+          Website Blocker
+        </button>
+        <button class="nav-item" data-page="recorder">
+          <span class="icon">🎥</span>
+          Screen Recorder
+        </button>
+        <button class="nav-item" data-page="timeline">
+          <span class="icon">⏱️</span>
+          Timeline
+        </button>
+        <button class="nav-item" data-page="settings">
+          <span class="icon">⚙️</span>
+          Settings
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Dashboard Page -->
+      <div class="page active" id="dashboard">
+        <header class="page-header">
+          <h2>Today's Activity</h2>
+          <div class="header-actions">
+            <button class="btn btn-secondary" id="refreshBtn">🔄 Refresh</button>
+            <button class="btn btn-primary" id="exportBtn">📥 Export Data</button>
+          </div>
+        </header>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">⏰</div>
+            <div class="stat-content">
+              <h3>Active Time</h3>
+              <p class="stat-value" id="activeTime">0h 0m</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">💻</div>
+            <div class="stat-content">
+              <h3>Apps Used</h3>
+              <p class="stat-value" id="appsCount">0</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🌐</div>
+            <div class="stat-content">
+              <h3>Websites Visited</h3>
+              <p class="stat-value" id="websitesCount">0</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🖱️</div>
+            <div class="stat-content">
+              <h3>Mouse Movements</h3>
+              <p class="stat-value" id="mouseMovements">0</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <div class="card">
+            <h3>Top Applications</h3>
+            <div id="topApps" class="list-container"></div>
+          </div>
+          <div class="card">
+            <h3>Top Websites</h3>
+            <div id="topWebsites" class="list-container"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blocker Page -->
+      <div class="page" id="blocker">
+        <header class="page-header">
+          <h2>Website Blocker</h2>
+          <p class="subtitle">Block distracting websites to stay focused</p>
+        </header>
+
+        <div class="card">
+          <div class="add-site-form">
+            <input 
+              type="text" 
+              id="newSiteInput" 
+              placeholder="Enter website (e.g., youtube.com)"
+              class="input"
+            >
+            <button class="btn btn-primary" id="addSiteBtn">+ Add Site</button>
+          </div>
+
+          <div class="blocked-sites-list" id="blockedSitesList"></div>
+        </div>
+      </div>
+
+      <!-- Recorder Page -->
+      <div class="page" id="recorder">
+        <header class="page-header">
+          <h2>Screen Recorder</h2>
+          <p class="subtitle">Record your screen activity</p>
+        </header>
+
+        <div class="card recorder-card">
+          <div class="recorder-status">
+            <div class="status-indicator" id="recordingIndicator">
+              <span class="status-dot"></span>
+              <span id="recordingStatus">Not Recording</span>
+            </div>
+            <div class="recording-duration" id="recordingDuration">00:00:00</div>
+          </div>
+
+          <div class="recorder-controls">
+            <button class="btn btn-large btn-success" id="startRecordingBtn">
+              🎥 Start Recording
+            </button>
+            <button class="btn btn-large btn-danger" id="stopRecordingBtn" disabled>
+              ⏹️ Stop Recording
+            </button>
+          </div>
+
+          <div class="recorder-info">
+            <p>⚠️ <strong>Note:</strong> Screen recording requires ffmpeg to be installed on your system.</p>
+            <p>📹 You can record once per day. Screenshots are captured every 20 seconds automatically.</p>
+            <p>Recordings will be saved in: <code id="recordingsPath"></code></p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 20px;">
+          <h3>📹 Recorded Videos</h3>
+          <div id="recordingsList"></div>
+        </div>
+
+        <div class="card" style="margin-top: 20px;">
+          <h3>📸 Screenshots (Last 20)</h3>
+          <div id="screenshotsList" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px;"></div>
+        </div>
+      </div>
+
+      <!-- Timeline Page -->
+      <div class="page" id="timeline">
+        <header class="page-header">
+          <h2>Activity Timeline</h2>
+          <p class="subtitle">Detailed timeline of your activities</p>
+        </header>
+
+        <div class="card">
+          <div id="timelineContainer" class="timeline-container"></div>
+        </div>
+      </div>
+
+      <!-- Settings Page -->
+      <div class="page" id="settings">
+        <header class="page-header">
+          <h2>Settings</h2>
+        </header>
+
+        <div class="card">
+          <h3>Tracking Settings</h3>
+          <div class="settings-group">
+            <label class="setting-item">
+              <input type="checkbox" id="trackApps" checked>
+              <span>Track Application Usage</span>
+            </label>
+            <label class="setting-item">
+              <input type="checkbox" id="trackWebsites" checked>
+              <span>Track Website Visits</span>
+            </label>
+            <label class="setting-item">
+              <input type="checkbox" id="trackMouse" checked>
+              <span>Track Mouse Activity</span>
+            </label>
+          </div>
+
+          <h3>Data Management</h3>
+          <div class="settings-group">
+            <button class="btn btn-secondary">📂 Open Data Folder</button>
+            <button class="btn btn-danger">🗑️ Clear All Data</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

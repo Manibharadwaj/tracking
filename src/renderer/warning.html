@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+    h1 {
+      font-size: 48px;
+      margin: 0 0 10px 0;
+    }
+    p {
+      font-size: 18px;
+      margin: 0;
+    }
+    .site {
+      font-weight: bold;
+      font-size: 24px;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>🚫</h1>
+  <p>This website is blocked!</p>
+  <div class="site" id="siteName"></div>
+  <p>Stay focused on your work</p>
+  
+  <script>
+    const { ipcRenderer } = require('electron');
+    ipcRenderer.on('show-warning', (event, site) => {
+      document.getElementById('siteName').textContent = site;
+    });
+  </script>
+</body>
+</html>

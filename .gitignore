@@ -1,0 +1,6 @@
+node_modules/
+dist/
+tracking-data/
+*.log
+.DS_Store
+npm-debug.log*
